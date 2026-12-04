@@ -736,8 +736,11 @@
      ragged sweep from left to right, in four opacity steps; on leave they clear
      the same way, a little faster. Mouse only: touch keeps the plain CSS fill. */
   function pixelFill() {
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    /* With a mouse the fill follows hover. On touch screens there is no hover, so the fill follows
+       scroll instead: whichever box sits under the middle of the screen is the lit one. */
+    var hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     var CELL = 22, IN = 560, OUT = 440, STEPS = 4;
+    var scrolled = [];
     document.querySelectorAll('.way').forEach(function (card) {
       var cv = document.createElement('canvas');
       cv.className = 'way-px';
@@ -781,8 +784,9 @@
       }
 
       function set(next) {
-        if (next === lit && cells.length) return;
+        if (next === lit && (cells.length || !next)) return;
         lit = next;
+        if (!hover) card.classList.toggle('is-lit', lit);
         layout();
         fill = getComputedStyle(card).getPropertyValue('--butter').trim() || fill;
         var now = performance.now();
@@ -797,12 +801,46 @@
         if (!raf) raf = requestAnimationFrame(paint);
       }
 
-      card.addEventListener('pointerenter', function () { set(true); });
-      card.addEventListener('pointerleave', function () { set(card.matches(':focus-visible')); });
-      card.addEventListener('focus', function () { if (card.matches(':focus-visible')) set(true); });
-      card.addEventListener('blur', function () { set(card.matches(':hover')); });
+      if (hover) {
+        card.addEventListener('pointerenter', function () { set(true); });
+        card.addEventListener('pointerleave', function () { set(card.matches(':focus-visible')); });
+        card.addEventListener('focus', function () { if (card.matches(':focus-visible')) set(true); });
+        card.addEventListener('blur', function () { set(card.matches(':hover')); });
+      } else {
+        scrolled.push({ card: card, set: set });
+      }
       window.addEventListener('resize', function () { if (cells.length) { layout(); if (!raf) raf = requestAnimationFrame(paint); } });
     });
+
+    if (hover || !scrolled.length) return;
+    /* Boxes that share a top edge are one row. A row lights one box at a time, left to right, while
+       it crosses the middle of the screen; stacked in a single column that is simply the box under
+       the middle. */
+    var tick = 0;
+    function pick() {
+      tick = 0;
+      var line = window.innerHeight * 0.5;
+      var rows = [];
+      scrolled.forEach(function (t) {
+        var r = t.card.getBoundingClientRect();
+        var last = rows[rows.length - 1];
+        if (!last || last.parent !== t.card.parentNode || Math.abs(last.top - r.top) > 2) {
+          last = { parent: t.card.parentNode, top: r.top, bottom: r.bottom, items: [] };
+          rows.push(last);
+        }
+        last.bottom = Math.max(last.bottom, r.bottom);
+        last.items.push(t);
+      });
+      rows.forEach(function (row) {
+        var p = (line - row.top) / Math.max(1, row.bottom - row.top);
+        var on = p >= 0 && p < 1 ? Math.min(row.items.length - 1, Math.floor(p * row.items.length)) : -1;
+        row.items.forEach(function (t, i) { t.set(i === on); });
+      });
+    }
+    function queue() { if (!tick) tick = requestAnimationFrame(pick); }
+    window.addEventListener('scroll', queue, { passive: true });
+    window.addEventListener('resize', queue);
+    queue();
   }
 
   /* ---------------- home hero: pixel cascade tied to scroll ----------------

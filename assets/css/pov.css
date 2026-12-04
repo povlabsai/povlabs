@@ -684,15 +684,22 @@ fieldset.field .seg { clear: both; }
 .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .way { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; gap: 14px; min-height: 320px; padding: 24px; border-radius: 6px; text-decoration: none; color: var(--ink); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-2); transition: color .25s ease; }
 .way::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--butter); transform: scaleY(0); transform-origin: bottom; transition: transform .45s cubic-bezier(.3, .9, .1, 1); }
-.way:hover, .way:focus-visible { color: var(--on-butter); }
-.way:hover::before, .way:focus-visible::before { transform: scaleY(1); }
+.way:focus-visible, .way.is-lit { color: var(--on-butter); }
+.way:focus-visible::before, .way.is-lit::before { transform: scaleY(1); }
 .way-cat { font: 500 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--graphite); transition: color .25s ease; }
 .way h3 { font-size: clamp(26px, 2.6vw, 38px); letter-spacing: -0.045em; line-height: 1; margin-top: 8px; }
 .way p { color: var(--graphite); font-size: 15px; max-width: 34ch; transition: color .25s ease; }
-.way:hover .way-cat, .way:hover p, .way:focus-visible .way-cat, .way:focus-visible p { color: var(--on-butter); }
+.way:focus-visible .way-cat, .way:focus-visible p, .way.is-lit .way-cat, .way.is-lit p { color: var(--on-butter); }
 .way-go { margin-top: auto; padding-top: 24px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; }
 .way-go i { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-family: var(--mono); box-shadow: inset 0 0 0 1px currentColor; transition: transform .25s ease, background-color .25s ease, color .25s ease; }
-.way:hover .way-go i, .way:focus-visible .way-go i { background: var(--on-butter); color: var(--butter); transform: rotate(-45deg); }
+.way:focus-visible .way-go i, .way.is-lit .way-go i { background: var(--on-butter); color: var(--butter); transform: rotate(-45deg); }
+/* hover only where there is a mouse: on touch screens a tap would otherwise leave a box stuck in its hover colours */
+@media (hover: hover) and (pointer: fine) {
+  .way:hover { color: var(--on-butter); }
+  .way:hover::before { transform: scaleY(1); }
+  .way:hover .way-cat, .way:hover p { color: var(--on-butter); }
+  .way:hover .way-go i { background: var(--on-butter); color: var(--butter); transform: rotate(-45deg); }
+}
 @media (max-width: 860px) { .ways { grid-template-columns: 1fr; } .way { min-height: 0; } }
 @media (prefers-reduced-motion: reduce) { .way::before, .way-go i { transition: none; } }
 /* five process steps: same boxes, no link, deliverables as tags at the bottom */
@@ -711,14 +718,21 @@ fieldset.field .seg { clear: both; }
 .way.px-on::before { display: none; }
 .way.px-on { transition: color .18s ease, box-shadow .2s ease; }
 .way.px-on .way-cat, .way.px-on p { transition: color .18s ease; }
-.way.px-on:hover, .way.px-on:focus-visible { box-shadow: inset 0 0 0 1px var(--butter); transition-delay: .2s, 0s; outline: none; }
-.way.px-on:hover .way-cat, .way.px-on:hover p, .way.px-on:focus-visible .way-cat, .way.px-on:focus-visible p { transition-delay: .2s; }
+.way.px-on:focus-visible, .way.px-on.is-lit { box-shadow: inset 0 0 0 1px var(--butter); transition-delay: .2s, 0s; outline: none; }
+.way.px-on:focus-visible .way-cat, .way.px-on:focus-visible p, .way.px-on.is-lit .way-cat, .way.px-on.is-lit p { transition-delay: .2s; }
 .way.px-on .way-go i { overflow: hidden; }
 .way.px-on .way-go i b { grid-area: 1 / 1; font-weight: 400; transition: transform .3s cubic-bezier(.3, .9, .1, 1); }
 .way.px-on .way-go i b + b { transform: translate(-150%, 150%); }
-.way.px-on:hover .way-go i, .way.px-on:focus-visible .way-go i { transform: none; transition-delay: .2s; }
-.way.px-on:hover .way-go i b, .way.px-on:focus-visible .way-go i b { transform: translate(150%, -150%); }
-.way.px-on:hover .way-go i b + b, .way.px-on:focus-visible .way-go i b + b { transform: none; transition-delay: .04s; }
+.way.px-on:focus-visible .way-go i, .way.px-on.is-lit .way-go i { transform: none; transition-delay: .2s; }
+.way.px-on:focus-visible .way-go i b, .way.px-on.is-lit .way-go i b { transform: translate(150%, -150%); }
+.way.px-on:focus-visible .way-go i b + b, .way.px-on.is-lit .way-go i b + b { transform: none; transition-delay: .04s; }
+@media (hover: hover) and (pointer: fine) {
+  .way.px-on:hover { box-shadow: inset 0 0 0 1px var(--butter); transition-delay: .2s, 0s; outline: none; }
+  .way.px-on:hover .way-cat, .way.px-on:hover p { transition-delay: .2s; }
+  .way.px-on:hover .way-go i { transform: none; transition-delay: .2s; }
+  .way.px-on:hover .way-go i b { transform: translate(150%, -150%); }
+  .way.px-on:hover .way-go i b + b { transform: none; transition-delay: .04s; }
+}
 @media (prefers-reduced-motion: reduce) { .way.px-on .way-go i b { transition: none; } }
 
 /* ---------- home hero: orange pixels cascade in from the bottom right as you scroll ---------- */
