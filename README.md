@@ -1,0 +1,31 @@
+# POV Labs website
+
+Static site for POV Labs. No build step: the files in this repository are served as they are by GitHub Pages.
+
+## Pages
+
+- `index.html`: the home page (embodied data).
+- `records/index.html`: the company-records page for business owners.
+- `404.html`: shown for unknown addresses.
+
+## Assets
+
+- `assets/css/pov.css`: all styles for both pages.
+- `assets/js/pov.js`: theme toggle, line drawings, hero pixels, globe, sample-clip player and forms.
+- `assets/js/anm/`: the two text animation scripts (they need GSAP, loaded from jsDelivr).
+- `assets/media/farmland-weeding.clip.js`: the sample clip, base64-encoded, with its movement tracks. The page turns it back into a video in the browser.
+- `assets/brand/`: icons and the link-preview image (`og.png`).
+
+## Preview locally
+
+```
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000/.
+
+## Things to know
+
+- Both forms open the visitor's email app with a pre-filled message to hi@pov-labs.com. To post to a form service instead, set `FORM_ENDPOINT` at the top of `assets/js/pov.js`.
+- The page metadata (canonical address, link-preview image) points at https://pov-labs.com/.
+- Fonts come from Google Fonts and GSAP from jsDelivr, so the pages need network access to look and move as designed.

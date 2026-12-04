@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>POV Labs</title>
+  <meta name="description" content="POV Labs is the infrastructure partner for physical AI. Embodied data from places others can't reach: custom datasets, capture rigs and data pipelines for pre-training, post-training and evals." />
+  <meta property="og:title" content="POV Labs · Embodied data for physical AI" />
+  <meta property="og:description" content="Embodied data from places others can't reach. The infrastructure partner for physical AI, from sensor deployment to data pipelines." />
+  <meta property="og:url" content="https://pov-labs.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://pov-labs.com/assets/brand/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://pov-labs.com/assets/brand/og.png" />
+  <link rel="canonical" href="https://pov-labs.com/" />
+  <meta name="theme-color" content="#0A0B0D" />
+  <link rel="icon" href="assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/brand/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png" />
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = localStorage.getItem('pov-theme'); } catch (e) {}
+      d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      d.classList.add('js');
+      try { if (new URLSearchParams(location.search).get('accent') === 'blue') d.setAttribute('data-accent', 'blue'); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pov.css" />
+</head>
+<body>
+
+<!-- HEADER: full bar at the top, a centred pill once you scroll -->
+<header class="site-head" data-head>
+  <div class="bar">
+    <a class="logo" href="index.html" aria-label="POV Labs home"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><mask id="nav-k" maskUnits="userSpaceOnUse" x="2" y="6.2" width="44" height="35.6"><rect x="2" y="6.2" width="44" height="35.6" fill="#fff"/><circle cx="28.2" cy="15.6" r="5" fill="#000"/></mask><path d="M3 7.2h8.4v8.4h-8.4zM19.8 7.2h8.4v8.4h-8.4zM36.6 7.2h8.4v8.4h-8.4zM11.4 15.6h8.4v8.4h-8.4zM28.2 15.6h8.4v8.4h-8.4zM3 24h8.4v8.4h-8.4zM19.8 24h8.4v8.4h-8.4zM36.6 24h8.4v8.4h-8.4zM11.4 32.4h8.4v8.4h-8.4zM28.2 32.4h8.4v8.4h-8.4z" fill="currentColor" mask="url(#nav-k)"/><circle cx="28.2" cy="15.6" r="3.2" fill="var(--brand-blue)"/></svg><span class="brand-word"><svg class="brand-wordmark" viewBox="0 0 184.2 30" aria-hidden="true" focusable="false"><g><path d="M2.4 30V2.4H11.1A6 6 0 0 1 11.1 14.4H2.4" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="miter" stroke-miterlimit="8"/><circle cx="38.3" cy="15" r="13.2" fill="none" stroke="currentColor" stroke-width="4.8"/><path d="M55.9 0L61.1 0L68.4 22.121L75.7 0L80.9 0L71 30L65.8 30Z" fill="currentColor"/><path d="M93.45 0V28.95H108.9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M111.5 30L113.782 30L124.25 2.948L134.718 30L137 30L125.391 0L123.109 0Z" fill="currentColor"/><path d="M116.124 19.95L132.376 19.95L132.376 22.05L116.124 22.05Z" fill="currentColor"/><path d="M142.65 30V0M142.65 1.05H151.825A6.525 6.525 0 0 1 151.825 14.1H142.65M151.825 14.1H152.125A7.425 7.425 0 0 1 152.125 28.95H142.65" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M181.866 4.399A8.45 7.125 0 1 0 174.7 15.3A8.45 6.825 0 1 1 167.534 25.742" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/></g></svg></span></a>
+    <ul class="links"></ul>
+    <div class="nav-actions">
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+      <a class="nav-contact" href="#build">Start a request</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- 1 · HERO -->
+  <section class="hero hero-pixels" id="top">
+    <canvas class="hero-px" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <h1 class="hero-title" aria-label="Embodied data from places others can't reach.">
+        <span class="line-mask" aria-hidden="true"><span class="line-inner" style="display:block">Embodied data</span></span>
+        <span class="line-mask" aria-hidden="true"><span class="line-inner" style="display:block">from places</span></span>
+        <span class="line-mask" aria-hidden="true"><span class="line-inner dim" style="display:block">others can't reach.</span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="lede hero-fade">We build custom datasets around tasks other providers can't staff, site or capture.</p>
+        <div class="request-wrap hero-fade">
+          <form class="request-inline" id="hero-request">
+            <label class="visually-hidden" for="hero-desc">Describe the task your model needs</label>
+            <input id="hero-desc" name="hero_desc" placeholder="Describe the task your model needs" autocomplete="off" />
+            <button class="btn" type="submit">Start a request <span class="arr">→</span></button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · STATEMENT -->
+  <section class="section after-horizon statement" id="why">
+    <div class="wrap statement-grid">
+      <p class="manifesto" data-anm-scroll-text-reveal>We're the <span class="hl">infrastructure partner</span> for physical AI, <span class="soft">from sensor and hardware deployment to processing data pipelines for pre-training, post-training, and evals.</span></p>
+      <figure class="study" aria-hidden="true"><div class="fig" data-fig="study"></div></figure>
+    </div>
+  </section>
+
+  <!-- SAMPLE VIEWER: POV Labs' own clip -->
+  <section class="section" id="sample-data" style="padding-top:0">
+    <div class="wrap">
+      <div class="viewer">
+        <div class="viewer-main">
+          <h2>Sample episode: outdoor weeding</h2>
+          <video data-clip="assets/media/farmland-weeding.clip.js" poster="assets/media/farmland-weeding.jpg" width="1024" height="554" muted loop playsinline aria-label="Clip of outdoor weeding on farmland: left and right head-camera views above the 3D hand pose and the world-frame trajectories"></video>
+          <div class="tl" data-clip-ui>
+            <ul class="tl-legend">
+              <li><i class="c-l"></i><b>Left</b><span>left hand moving</span></li>
+              <li><i class="c-r"></i><b>Right</b><span>right hand moving and picking weeds</span></li>
+            </ul>
+            <div class="tl-bar"><button type="button" data-clip-play>Play</button><span data-clip-time>0:00 / 0:22</span><span class="tl-rates"><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="0.25">0.25×</button></span></div>
+            <div class="tl-grid">
+              <div class="tl-row"><span><i class="c-l"></i>Left</span><div class="tl-track" data-track="left"></div></div>
+              <div class="tl-row"><span><i class="c-r"></i>Right</span><div class="tl-track" data-track="right"></div></div>
+              <div class="tl-row"><span>Motion</span><div class="tl-track wave" data-track="motion"></div></div>
+              <div class="tl-hit" data-clip-seek><div class="tl-head" data-clip-head></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS: drawing, then five boxes that fill with orange on hover -->
+  <section class="section" id="production">
+    <div class="wrap">
+      <p class="kicker">How it works</p>
+      <div class="prod-head">
+        <h2 class="display" style="max-width:18ch">A standardized field process for high-quality data</h2>
+        <p class="lede">You hand us a task list. We arrange sites, people and hardware, and run capture in parallel.</p>
+      </div>
+      <figure class="pipeline" data-draw aria-label="Task list, then sites, then parallel capture, then review, then record">
+        <div class="fig pipe-h" data-fig="pipeline"></div>
+        <div class="fig pipe-v" data-fig="pipeline-v"></div>
+      </figure>
+      <div class="ways steps">
+        <div class="way"><span class="way-cat">01</span><h3>Break down tasks, write scripts</h3><p>We break your tasks into executable action steps with you, and define pass criteria for each step.</p><ul><li>Task list</li><li>Action script</li><li>Pass / fail criteria</li></ul></div>
+        <div class="way"><span class="way-cat">02</span><h3>Find sites, sign consent</h3><p>We match real sites. Site owners sign informed consent and filming authorization. We survey lighting and workstations in advance.</p><ul><li>Site authorization</li><li>Survey notes</li></ul></div>
+        <div class="way"><span class="way-cat">03</span><h3>Select, train, certify</h3><p>Collectors are chosen by profile: age, gender, handedness, job background. They train on the script and start only after passing a test.</p><ul><li>Demographic profile</li><li>Certification</li><li>NDA</li></ul></div>
+        <div class="way"><span class="way-cat">04</span><h3>Calibrate, capture on site</h3><p>Every device is calibrated (intrinsics and extrinsics) before shipping. Supervisors patrol during capture. Bad frame rate, exposure or occlusion means an immediate retake.</p><ul><li>Camera intrinsics / extrinsics</li><li>IMU–camera extrinsics</li><li>Daily upload</li></ul></div>
+        <div class="way"><span class="way-cat">05</span><h3>Multi-level QA, anonymized delivery</h3><p>Every segment is reviewed for task completion and valid view. Faces, screens and QR codes are anonymized. Failed segments are not billed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPTURE RIGS -->
+  <section class="section" id="rigs">
+    <div class="wrap">
+      <p class="kicker">Capture rigs</p>
+      <div class="prod-head">
+        <h2 class="display">Seven ways to see a task.</h2>
+        <p class="lede">Every rig is hardware-synced, ships pre-configured and writes one episode format. Pick the viewpoints your policy needs and mix them freely.</p>
+      </div>
+      <div class="rigs-wrap">
+        <table class="rigs">
+          <thead><tr><th scope="col">Rig</th><th scope="col">Cameras</th><th scope="col">Modality</th><th scope="col">Best for</th></tr></thead>
+          <tbody>
+            <tr><td>Ego mono</td><td>1 head-mounted</td><td>RGB</td><td>Scene understanding, pre-training</td></tr>
+            <tr><td>Ego stereo</td><td>2 head-mounted, synced</td><td>RGB + depth</td><td>3D scene, navigation</td></tr>
+            <tr><td>Ego trio</td><td>3 head + peripheral</td><td>RGB wide FOV</td><td>Full-context manipulation</td></tr>
+            <tr><td>Ego + wrist</td><td>Head + 1–2 wrist</td><td>RGB close-up</td><td>Grasping, fine manipulation</td></tr>
+            <tr><td>Trio + gripper</td><td>3 head + instrumented gripper</td><td>RGB + gripper state</td><td>Action-labelled demonstrations</td></tr>
+            <tr><td>Overhead</td><td>1–2 fixed above the workspace</td><td>RGB</td><td>Bird’s-eye view, bimanual tracking</td></tr>
+            <tr><td>Teleoperation</td><td>Robot-mounted + operator</td><td>Joint states, actions, video</td><td>Post-training, imitation learning</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SIGNALS: two rows of five looping drawings -->
+  <section class="section" id="signals">
+    <div class="wrap">
+      <p class="kicker">Signals</p>
+      <div class="prod-head">
+        <h2 class="display">More than just video.</h2>
+        <p class="lede">Ten additional data streams for your training pipeline.</p>
+      </div>
+      <div class="sig-grid">
+        <figure class="sig"><span class="sig-n">01</span>
+          <svg viewBox="0 0 200 140" aria-hidden="true"><rect class="d-ink" x="30" y="20" width="140" height="100"/><rect class="d-soft" style="opacity:1" x="52" y="62" width="44" height="40"/><circle class="d-soft" style="opacity:1" cx="132" cy="58" r="18"/><path class="d-soft" style="opacity:1" d="M110,102 L128,84 L150,102"/><line class="d-blue sg-scan" x1="30" y1="22" x2="170" y2="22"/></svg>
+          <figcaption><b>Pixel Understanding</b><span>what is in the frame</span></figcaption></figure>
+        <figure class="sig"><span class="sig-n">02</span>
+          <svg viewBox="0 0 200 140" aria-hidden="true"><rect class="d-ink" x="30" y="15" width="140" height="110"/><rect class="d-soft" style="opacity:1" x="79" y="53.5" width="42" height="33"/><path class="d-soft" style="opacity:1" d="M30,15 L79,53.5 M170,15 L121,53.5 M30,125 L79,86.5 M170,125 L121,86.5"/><rect class="d-blue sg-depth" x="30" y="15" width="140" height="110"/></svg>
+          <figcaption><b>Depth &amp; Geometry</b><span>how far, what shape</span></figcaption></figure>
+        <figure class="sig"><span class="sig-n">03</span>
+          <svg viewBox="0 0 200 140" aria-hidden="true"><line class="d-ink" x1="20" y1="100" x2="180" y2="100"/><line class="d-soft" style="opacity:1;stroke-dasharray:3 4" x1="45" y1="114" x2="150" y2="114"/><g class="sg-slide"><rect class="d-ink" x="30" y="70" width="30" height="30"/><path class="d-soft" style="opacity:1" d="M30,70 L60,100 M60,70 L30,100"/><rect class="d-blue-dash" x="24" y="64" width="42" height="42"/><circle class="d-kp-fill" cx="45" cy="114" r="2.5"/></g></svg>
+          <figcaption><b>Object Tracking</b><span>the same thing, frame to frame</span></figcaption></figure>
+        <figure class="sig"><span class="sig-n">04</span>
+          <svg viewBox="0 0 200 140" aria-hidden="true"><path class="sg-fill" d="M40,30 L100,27 C90,60 112,85 104,115 L46,118 Z"/><path class="sg-fill b" d="M100,27 L160,24 L168,112 L104,115 C112,85 90,60 100,27 Z"/><path class="d-ink" d="M40,30 L160,24 L168,112 L46,118 Z"/><path class="d-blue" d="M100,27 C90,60 112,85 104,115"/></svg>
+          <figcaption><b>Segmentation</b><span>where one thing ends</span></figcaption></figure>
+        <figure class="sig"><span class="sig-n">05</span>
+          <svg viewBox="0 0 200 140" aria-hidden="true"><line class="d-ink" x1="30" y1="95" x2="170" y2="95"/><path class="d-soft" style="opacity:1" d="M40,95 L32,107 M60,95 L52,107 M80,95 L72,107 M120,95 L112,107 M140,95 L132,107 M160,95 L152,107"/><ellipse class="d-blue ring-pulse" cx="100" cy="104" rx="18" ry="5"/><ellipse class="d-blue ring-pulse" style="animation-delay:-1.2s" cx="100" cy="104" rx="18" ry="5"/><path class="d-ink sg-press" d="M88,14 L88,70 A12,12 0 0 0 112,70 L112,14"/></svg>
+          <figcaption><b>Tactile Force</b><span>how hard the hand presses</span></figcaption></figure>
+        <figure class="sig"><span class="sig-n">06</span>
+          <svg viewBox="0 0 200 140" aria-hidden="true"><circle class="d-kp-fill" cx="50" cy="70" r="4"/><path class="d-blue sg-arc" d="M69.8,50.2 A28,28 0 0 1 69.8,89.8"/><path class="d-blue sg-arc" style="animation-delay:.3s" d="M83.9,36.1 A48,48 0 0 1 83.9,103.9"/><path class="d-blue sg-arc" style="animation-delay:.6s" d="M98.1,21.9 A68,68 0 0 1 98.1,118.1"/><path class="d-blue sg-arc" style="animation-delay:.9s" d="M112.2,7.8 A88,88 0 0 1 112.2,132.2"/><rect class="d-ink" x="154" y="52" width="14" height="30" rx="7"/><path class="d-ink" d="M148,74 A13,13 0 0 0 174,74 M161,87 L161,98"/></svg>
+          <figcaption><b>Sound Waves</b><span>what the work sounds like</span></figcaption></figure>
+        <figure class="sig"><span class="sig-n">07</span>
+          <svg viewBox="0 0 200 140" aria-hidden="true"><line class="d-ink" x1="26" y1="100" x2="174" y2="100"/><path class="d-soft" style="opacity:1" d="M34,94 V106 M42,94 V106 M54,94 V106 M70,94 V106 M90,94 V106 M114,94 V106 M142,94 V106 M166,94 V106"/><line class="d-blue-dash" x1="34" y1="76" x2="166" y2="76"/><circle class="d-kp-fill sg-accel" cx="34" cy="76" r="5"/></svg>
+          <figcaption><b>Speed &amp; Motion</b><span>how fast it moves</span></figcaption></figure>
+        <figure class="sig"><span class="sig-n">08</span>
+          <svg viewBox="0 0 200 140" aria-hidden="true"><g><circle class="sg-pt o" cx="100" cy="25" r="1.8"/><circle class="sg-pt" cx="115" cy="33" r="1.8"/><circle class="sg-pt" cx="130" cy="40" r="1.8"/><circle class="sg-pt o" cx="145" cy="48" r="1.8"/><circle class="sg-pt" cx="130" cy="56" r="1.8"/><circle class="sg-pt" cx="115" cy="63" r="1.8"/><circle class="sg-pt o" cx="100" cy="71" r="1.8"/><circle class="sg-pt" cx="85" cy="63" r="1.8"/><circle class="sg-pt" cx="70" cy="56" r="1.8"/><circle class="sg-pt o" cx="55" cy="48" r="1.8"/><circle class="sg-pt" cx="70" cy="40" r="1.8"/><circle class="sg-pt" cx="85" cy="33" r="1.8"/><circle class="sg-pt" cx="145" cy="65" r="1.8"/><circle class="sg-pt" cx="145" cy="82" r="1.8"/><circle class="sg-pt o" cx="145" cy="98" r="1.8"/><circle class="sg-pt" cx="100" cy="88" r="1.8"/><circle class="sg-pt" cx="100" cy="104" r="1.8"/><circle class="sg-pt o" cx="100" cy="121" r="1.8"/><circle class="sg-pt" cx="55" cy="65" r="1.8"/><circle class="sg-pt" cx="55" cy="82" r="1.8"/><circle class="sg-pt o" cx="55" cy="98" r="1.8"/><circle class="sg-pt" cx="130" cy="106" r="1.8"/><circle class="sg-pt" cx="115" cy="113" r="1.8"/><circle class="sg-pt" cx="85" cy="113" r="1.8"/><circle class="sg-pt" cx="70" cy="106" r="1.8"/><circle class="sg-pt" cx="122" cy="78" r="1.8"/><circle class="sg-pt" cx="115" cy="92" r="1.8"/><circle class="sg-pt" cx="78" cy="80" r="1.8"/><circle class="sg-pt" cx="85" cy="95" r="1.8"/><circle class="sg-pt" cx="100" cy="48" r="1.8"/><circle class="sg-pt" cx="88" cy="45" r="1.8"/><circle class="sg-pt" cx="112" cy="52" r="1.8"/></g></svg>
+          <figcaption><b>Point Cloud</b><span>the scene in 3D points</span></figcaption></figure>
+        <figure class="sig"><span class="sig-n">09</span>
+          <svg viewBox="0 0 200 140" aria-hidden="true"><line class="d-soft" style="opacity:1;stroke-dasharray:2 5" x1="30" y1="120" x2="170" y2="120"/><path class="d-ink" d="M30,90 C50,90 55,60 75,60 S95,100 115,96 S150,50 170,58"/><g class="sg-run" style="offset-path:path('M30,90 C50,90 55,60 75,60 S95,100 115,96 S150,50 170,58')"><line class="d-blue" x1="0" y1="-4" x2="0" y2="-30"/><circle class="d-kp-fill" r="4"/></g></svg>
+          <figcaption><b>Surface Contour</b><span>the shape of a surface</span></figcaption></figure>
+        <figure class="sig"><span class="sig-n">10</span>
+          <svg viewBox="0 0 200 140" aria-hidden="true"><rect class="d-ink" x="30" y="20" width="140" height="100"/><path class="d-ink" d="M90,20 L90,66 M130,120 L130,98"/><path class="d-blue-dash" d="M48,104 C48,60 60,88 100,88 S150,70 150,40"/><g class="sg-run auto" style="offset-path:path('M48,104 C48,60 60,88 100,88 S150,70 150,40')"><path class="d-blue" d="M5,-6 L14,0 L5,6"/><circle class="d-kp-fill" r="4"/></g></svg>
+          <figcaption><b>Localization</b><span>where the camera is</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- COVERAGE: globe centred on Asia -->
+  <section class="section" id="coverage">
+    <div class="wrap globe-grid">
+      <div>
+        <p class="kicker">Coverage</p>
+        <h2 class="display">Across Asia.</h2>
+        <p class="globe-count"><span data-globe-n>01</span> / 06</p>
+        <ul class="globe-cities">
+          <li><button type="button" data-city="0">Tokyo</button></li>
+          <li><button type="button" data-city="1">Shenzhen</button></li>
+          <li><button type="button" data-city="2">Shanghai</button></li>
+          <li><button type="button" data-city="3">Ho Chi Minh City</button></li>
+          <li><button type="button" data-city="4">Singapore</button></li>
+          <li><button type="button" data-city="5">Jakarta</button></li>
+        </ul>
+      </div>
+      <div class="globe"><canvas data-globe role="img" aria-label="Globe centred on Asia with Tokyo, Shenzhen, Shanghai, Ho Chi Minh City, Singapore and Jakarta marked"></canvas></div>
+    </div>
+  </section>
+
+  <!-- REQUEST BUILDER -->
+  <section class="section builder-sec horizon-top" id="build">
+    <div class="horizon-clip" aria-hidden="true"><div class="horizon-haze"></div><div class="horizon"></div></div>
+    <div class="wrap">
+      <p class="kicker">Request builder</p>
+      <div class="prod-head">
+        <h2 class="display">Scope a pilot.</h2>
+        <p class="lede">Pick what you need. Send the draft.</p>
+      </div>
+
+      <div class="builder" style="grid-template-columns:1fr">
+        <form class="build-form" id="build-form" novalidate>
+          <fieldset class="bf">
+            <legend>Task</legend>
+            <div class="seg">
+              <label><input type="radio" name="task" value="Assembly" checked /><span>Assembly</span></label>
+              <label><input type="radio" name="task" value="Garment work" /><span>Garment work</span></label>
+              <label><input type="radio" name="task" value="Picking and packing" /><span>Picking and packing</span></label>
+              <label><input type="radio" name="task" value="Food prep" /><span>Food prep</span></label>
+              <label><input type="radio" name="task" value="Repair" /><span>Repair</span></label>
+              <label><input type="radio" name="task" value="Retail" /><span>Retail</span></label>
+              <label><input type="radio" name="task" value="Office workflows" /><span>Office workflows</span></label>
+              <label><input type="radio" name="task" value="Expert tasks" /><span>Expert tasks</span></label>
+              <label><input type="radio" name="task" value="Other" /><span>Other</span></label>
+            </div>
+            <label class="bf-text"><span class="visually-hidden">Task details</span><textarea id="b-detail" name="detail" rows="2" placeholder="Details: the steps, what the model gets wrong today"></textarea></label>
+          </fieldset>
+          <fieldset class="bf">
+            <legend>Environment</legend>
+            <div class="seg">
+              <label><input type="radio" name="environment" value="Factory floor" checked /><span>Factory floor</span></label>
+              <label><input type="radio" name="environment" value="Warehouse" /><span>Warehouse</span></label>
+              <label><input type="radio" name="environment" value="Kitchen" /><span>Kitchen</span></label>
+              <label><input type="radio" name="environment" value="Workshop" /><span>Workshop</span></label>
+              <label><input type="radio" name="environment" value="Shop floor" /><span>Shop floor</span></label>
+              <label><input type="radio" name="environment" value="Office" /><span>Office</span></label>
+              <label><input type="radio" name="environment" value="Mixed" /><span>Mixed</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="bf">
+            <legend>Hardware</legend>
+            <div class="seg">
+              <label><input type="radio" name="hardware" value="We use our own devices" /><span>We use our own devices</span></label>
+              <label><input type="radio" name="hardware" value="Arrange it for us" checked /><span>Arrange it for us</span></label>
+              <label><input type="radio" name="hardware" value="Not sure" /><span>Not sure</span></label>
+            </div>
+          </fieldset>
+          <div class="bf bf-row">
+            <label class="bf-text"><span>Tasks or environments</span><input id="b-count" name="count" inputmode="numeric" placeholder="how many" /></label>
+            <fieldset class="bf-inline">
+              <legend>Parallel capture matters</legend>
+              <div class="seg">
+                <label><input type="radio" name="parallel" value="Yes" checked /><span>Yes</span></label>
+                <label><input type="radio" name="parallel" value="No" /><span>No</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <fieldset class="bf">
+            <legend>Rights</legend>
+            <div class="seg">
+              <label><input type="radio" name="rights" value="Non-exclusive" /><span>Non-exclusive</span></label>
+              <label><input type="radio" name="rights" value="Time-limited exclusive, where possible" /><span>Time-limited exclusive</span></label>
+              <label><input type="radio" name="rights" value="Buyout, where possible" /><span>Buyout</span></label>
+              <label><input type="radio" name="rights" value="Lower price with a resale window" /><span>Lower price + resale window</span></label>
+              <label><input type="radio" name="rights" value="Open" checked /><span>Open</span></label>
+            </div>
+            <p class="note" style="clear:both;margin-top:12px">Custom collections can be exclusive, or priced lower in exchange for a later resale window. You choose.</p>
+          </fieldset>
+          <div class="bf bf-row">
+            <label class="bf-text"><span>Pilot size</span><input id="b-size" name="size" placeholder="hours, episodes or documents" /></label>
+            <label class="bf-text"><span>Timeline</span><input id="b-timeline" name="timeline" placeholder="e.g. pilot this quarter" /></label>
+          </div>
+          <div class="bf bf-row">
+            <label class="bf-text"><span>Company</span><input id="b-company" name="company" autocomplete="organization" /></label>
+            <label class="bf-text"><span>Work email <i>required</i></span><input id="b-email" type="email" name="email" autocomplete="email" required /></label>
+          </div>
+        </form>
+
+        <aside class="scope" style="position:static;padding:0;background:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none">
+          <div class="scope-actions" style="margin-top:0">
+            <button class="btn" type="submit" form="build-form">Send to POV Labs <span class="arr">→</span></button>
+          </div>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <a class="footer-brand" href="index.html" aria-label="POV Labs home"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><mask id="foot-k" maskUnits="userSpaceOnUse" x="2" y="6.2" width="44" height="35.6"><rect x="2" y="6.2" width="44" height="35.6" fill="#fff"/><circle cx="28.2" cy="15.6" r="5" fill="#000"/></mask><path d="M3 7.2h8.4v8.4h-8.4zM19.8 7.2h8.4v8.4h-8.4zM36.6 7.2h8.4v8.4h-8.4zM11.4 15.6h8.4v8.4h-8.4zM28.2 15.6h8.4v8.4h-8.4zM3 24h8.4v8.4h-8.4zM19.8 24h8.4v8.4h-8.4zM36.6 24h8.4v8.4h-8.4zM11.4 32.4h8.4v8.4h-8.4zM28.2 32.4h8.4v8.4h-8.4z" fill="currentColor" mask="url(#foot-k)"/><circle cx="28.2" cy="15.6" r="3.2" fill="var(--brand-blue)"/></svg><svg class="brand-wordmark" viewBox="0 0 184.2 30" aria-hidden="true" focusable="false"><g><path d="M2.4 30V2.4H11.1A6 6 0 0 1 11.1 14.4H2.4" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="miter" stroke-miterlimit="8"/><circle cx="38.3" cy="15" r="13.2" fill="none" stroke="currentColor" stroke-width="4.8"/><path d="M55.9 0L61.1 0L68.4 22.121L75.7 0L80.9 0L71 30L65.8 30Z" fill="currentColor"/><path d="M93.45 0V28.95H108.9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M111.5 30L113.782 30L124.25 2.948L134.718 30L137 30L125.391 0L123.109 0Z" fill="currentColor"/><path d="M116.124 19.95L132.376 19.95L132.376 22.05L116.124 22.05Z" fill="currentColor"/><path d="M142.65 30V0M142.65 1.05H151.825A6.525 6.525 0 0 1 151.825 14.1H142.65M151.825 14.1H152.125A7.425 7.425 0 0 1 152.125 28.95H142.65" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M181.866 4.399A8.45 7.125 0 1 0 174.7 15.3A8.45 6.825 0 1 1 167.534 25.742" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/></g></svg></a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="records/index.html">Company records</a>
+        <a data-email href="mailto:hi@pov-labs.com">hi@pov-labs.com</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+<script defer src="assets/js/pov.js"></script>
+<script defer src="assets/js/anm/text-reveal.js"></script>
+<script defer src="assets/js/anm/dual-scramble.js"></script>
+</body>
+</html>
