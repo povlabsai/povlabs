@@ -1061,33 +1061,125 @@
     } else { seen = true; ask(); }
   }
 
-  /* ---------------- sample clip: player, transport and movement tracks ----------------
-     The clip and its tracks arrive in one script (assets/media/farmland-weeding.clip.js)
-     that is only fetched when the viewer nears the screen. The tracks are measured from
-     the clip's own frames; they are not hand-made annotation. */
+  /* ---------------- sample clip: video, 21-point hands, 3D view and movement tracks ----------------
+     The clip (assets/media/carrots.mp4) and its hand data (assets/media/carrots.json) are an open
+     reference sample from Humanola (CC BY 4.0), fetched only when the viewer nears the screen.
+     Skeletons and the 3D view are drawn from the published keypoints, frame by frame. */
+  var HAND_BONES = [[0, 1], [1, 2], [2, 3], [3, 4], [0, 5], [5, 6], [6, 7], [7, 8], [5, 9], [9, 10], [10, 11], [11, 12],
+    [9, 13], [13, 14], [14, 15], [15, 16], [13, 17], [0, 17], [17, 18], [18, 19], [19, 20]];
+  var HAND_COL = { l: '#3F8FE8', r: '#E5544B' };
+
   function clipViewer() {
     var video = document.querySelector('video[data-clip]');
     var ui = document.querySelector('[data-clip-ui]');
     if (!video || !ui) return;
+    var skel = document.querySelector('[data-clip-skel]');
+    var view3d = document.querySelector('[data-clip-3d]');
     var playBtn = ui.querySelector('[data-clip-play]');
     var timeEl = ui.querySelector('[data-clip-time]');
     var head = ui.querySelector('[data-clip-head]');
     var hit = ui.querySelector('[data-clip-seek]');
     var rates = ui.querySelectorAll('[data-rate]');
-    var dur = 0, raf = 0, asked = false, wanted = true;
+    var D = null, dur = 0, raf = 0, asked = false, wanted = true;
+    var yaw = -0.6, pitch = 0.5, dragging = false, lastX = 0, lastY = 0;
 
     function mmss(t) { t = Math.max(0, Math.floor(t)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
-    function tick() {
-      raf = 0;
+    function frameAt() { return Math.max(0, Math.min(D.frames - 1, Math.floor((video.currentTime || 0) * D.fps))); }
+
+    function fit(cv) {
+      var r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      var w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      return dpr;
+    }
+
+    // 21 points per hand, drawn on the video
+    function drawSkel(f) {
+      if (!skel) return;
+      fit(skel);
+      var g = skel.getContext('2d'), sx = skel.width / D.w, sy = skel.height / D.h;
+      g.clearRect(0, 0, skel.width, skel.height);
+      ['l', 'r'].forEach(function (h) {
+        var k = D.k2[h][f];
+        if (!k) return;
+        g.strokeStyle = HAND_COL[h]; g.lineWidth = 2 * sx; g.lineCap = 'round';
+        g.beginPath();
+        HAND_BONES.forEach(function (b) { g.moveTo(k[2 * b[0]] * sx, k[2 * b[0] + 1] * sy); g.lineTo(k[2 * b[1]] * sx, k[2 * b[1] + 1] * sy); });
+        g.stroke();
+        for (var j = 0; j < 21; j++) {
+          g.beginPath(); g.arc(k[2 * j] * sx, k[2 * j + 1] * sy, (j === 0 ? 3.4 : 2.4) * sx, 0, Math.PI * 2);
+          g.fillStyle = j === 0 ? '#fff' : HAND_COL[h]; g.fill();
+        }
+      });
+    }
+
+    // the same hands in 3D (world frame, millimetres, up is -y), with recent wrist paths
+    function draw3d(f) {
+      if (!view3d) return;
+      var dpr = fit(view3d), g = view3d.getContext('2d'), W = view3d.width, H = view3d.height;
+      g.clearRect(0, 0, W, H);
+      var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      var scale = Math.min(W, H) / 400;
+      function P(x, y, z) {
+        var X = x * cy - z * sy, Z = x * sy + z * cy;          // turn about the vertical
+        var Y = -y;                                             // world up is -y
+        var Y2 = Y * cp + Z * sp;                               // seen from above: farther points sit higher
+        return [W / 2 + X * scale, H * 0.56 - Y2 * scale];
+      }
+      // floor grid under the hands
+      var floor = 140;
+      g.strokeStyle = 'rgba(140,143,148,.28)'; g.lineWidth = dpr;
+      g.beginPath();
+      for (var i = -240; i <= 240; i += 60) {
+        var a = P(i, floor, -240), b = P(i, floor, 240); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]);
+        a = P(-240, floor, i); b = P(240, floor, i); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]);
+      }
+      g.stroke();
+      // axes: x red, y green, z blue (from the floor's corner)
+      [[[60, 0, 0], '#E5544B', 'x'], [[0, -60, 0], '#4CAF7D', 'y'], [[0, 0, 60], '#3F8FE8', 'z']].forEach(function (ax) {
+        var o = P(-240, floor, -240), e = P(-240 + ax[0][0], floor + ax[0][1], -240 + ax[0][2]);
+        g.strokeStyle = ax[1]; g.lineWidth = 1.5 * dpr; g.beginPath(); g.moveTo(o[0], o[1]); g.lineTo(e[0], e[1]); g.stroke();
+        g.fillStyle = ax[1]; g.font = (10 * dpr) + 'px JetBrains Mono, monospace'; g.fillText(ax[2], e[0] + 3 * dpr, e[1]);
+      });
+      ['l', 'r'].forEach(function (h) {
+        // wrist path over the last second and a half
+        g.strokeStyle = HAND_COL[h]; g.globalAlpha = 0.45; g.lineWidth = 1.2 * dpr; g.beginPath();
+        var started = false;
+        for (var t = Math.max(0, f - 45); t <= f; t++) {
+          var kk = D.k3[h][t];
+          if (!kk) { started = false; continue; }
+          var p = P(kk[0], kk[1], kk[2]);
+          if (started) g.lineTo(p[0], p[1]); else { g.moveTo(p[0], p[1]); started = true; }
+        }
+        g.stroke(); g.globalAlpha = 1;
+        var k = D.k3[h][f];
+        if (!k) return;
+        var pts = [];
+        for (var j = 0; j < 21; j++) pts.push(P(k[3 * j], k[3 * j + 1], k[3 * j + 2]));
+        g.strokeStyle = HAND_COL[h]; g.lineWidth = 2 * dpr; g.lineCap = 'round'; g.beginPath();
+        HAND_BONES.forEach(function (b) { g.moveTo(pts[b[0]][0], pts[b[0]][1]); g.lineTo(pts[b[1]][0], pts[b[1]][1]); });
+        g.stroke();
+        pts.forEach(function (p, j) { g.beginPath(); g.arc(p[0], p[1], (j === 0 ? 3.2 : 2) * dpr, 0, Math.PI * 2); g.fillStyle = j === 0 ? '#fff' : HAND_COL[h]; g.fill(); });
+      });
+    }
+
+    function paint() {
+      if (!D) return;
+      var f = frameAt();
+      drawSkel(f); draw3d(f);
       var t = video.currentTime || 0;
       if (dur) head.style.left = Math.min(100, t / dur * 100) + '%';
       timeEl.textContent = mmss(t) + ' / ' + mmss(dur);
-      if (!video.paused) raf = requestAnimationFrame(tick);
     }
+    function tick() { raf = 0; paint(); if (!video.paused) raf = requestAnimationFrame(tick); }
     function label() { playBtn.textContent = video.paused ? 'Play' : 'Pause'; }
 
     function build(d) {
-      dur = d.dur;
+      D = d; dur = d.dur;
+      // start the 3D view from behind the wearer: left hand on the left, as in the video
+      var dx = 0, dz = 0;
+      for (var q = 0; q < d.frames; q++) { var L = d.k3.l[q], R = d.k3.r[q]; if (L && R) { dx += R[0] - L[0]; dz += R[2] - L[2]; } }
+      yaw = Math.atan2(-dz, dx) - 0.35;
       ['left', 'right'].forEach(function (k) {
         var track = ui.querySelector('[data-track="' + k + '"]');
         d[k].forEach(function (s) {
@@ -1102,24 +1194,32 @@
       var n = d.motion.length, path = '';
       for (var i = 0; i < n; i++) { var a = Math.max(1, d.motion[i] * 0.46); path += 'M' + (i + 0.5) + ' ' + (50 - a).toFixed(1) + 'V' + (50 + a).toFixed(1); }
       ui.querySelector('[data-track="motion"]').innerHTML = '<svg viewBox="0 0 ' + n + ' 100" preserveAspectRatio="none" aria-hidden="true"><path d="' + path + '" stroke="#6B6E73" stroke-width="0.8" fill="none"/></svg>';
-      try {
-        var bin = atob(d.b64), bytes = new Uint8Array(bin.length);
-        for (var j = 0; j < bin.length; j++) bytes[j] = bin.charCodeAt(j);
-        video.src = URL.createObjectURL(new Blob([bytes], { type: d.type }));
-      } catch (err) { return; }
-      d.b64 = '';
+      video.src = video.dataset.clip;
       video.addEventListener('play', function () { label(); if (!raf) raf = requestAnimationFrame(tick); });
-      video.addEventListener('pause', label);
-      video.addEventListener('seeked', tick);
+      video.addEventListener('pause', function () { label(); paint(); });
+      video.addEventListener('seeked', paint);
+      video.addEventListener('loadeddata', paint);
+      window.addEventListener('resize', paint);
       if (wanted && !reduced) { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
-      label(); tick();
+      label(); paint();
+    }
+
+    if (view3d) {
+      view3d.addEventListener('pointerdown', function (e) { dragging = true; lastX = e.clientX; lastY = e.clientY; view3d.setPointerCapture(e.pointerId); });
+      view3d.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        yaw += (e.clientX - lastX) * 0.01; pitch = Math.max(-0.2, Math.min(1.4, pitch + (e.clientY - lastY) * 0.01));
+        lastX = e.clientX; lastY = e.clientY; paint();
+      });
+      view3d.addEventListener('pointerup', function () { dragging = false; });
+      view3d.addEventListener('pointercancel', function () { dragging = false; });
     }
 
     function seek(e) {
       if (!dur) return;
       var r = hit.getBoundingClientRect();
       video.currentTime = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur;
-      tick();
+      paint();
     }
     hit.addEventListener('pointerdown', function (e) { hit.setPointerCapture(e.pointerId); seek(e); });
     hit.addEventListener('pointermove', function (e) { if (e.buttons) seek(e); });
@@ -1137,10 +1237,7 @@
     function fetchClip() {
       if (asked) return;
       asked = true;
-      var s = document.createElement('script');
-      s.src = video.dataset.clip;
-      s.onload = function () { if (window.POV_CLIP) build(window.POV_CLIP); };
-      document.head.appendChild(s);
+      fetch(video.dataset.clipData).then(function (r) { return r.json(); }).then(build).catch(function () {});
     }
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (en) {

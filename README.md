@@ -13,7 +13,7 @@ Static site for POV Labs. No build step: the files in this repository are served
 - `assets/css/pov.css`: all styles for both pages.
 - `assets/js/pov.js`: theme toggle, line drawings, hero pixels, globe, sample-clip player and forms.
 - `assets/js/anm/`: the two text animation scripts (they need GSAP, loaded from jsDelivr).
-- `assets/media/farmland-weeding.clip.js`: the sample clip, base64-encoded, with its movement tracks. The page turns it back into a video in the browser.
+- `assets/media/carrots.mp4`, `carrots.json`, `carrots.jpg`: the sample clip, its 21-point hand tracks (2D for the overlay, 3D for the rotating view) and its poster. It is an open reference clip from the Humanola Egocentric Hand-Pose Dataset, Sample Delivery (Humanola Inc., CC BY 4.0), cut, cropped and re-encoded. Keep the credit line under the viewer: the licence requires it.
 - `assets/brand/`: icons and the link-preview image (`og.png`).
 
 ## Preview locally

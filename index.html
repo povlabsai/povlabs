@@ -79,25 +79,37 @@
     </div>
   </section>
 
-  <!-- SAMPLE VIEWER: POV Labs' own clip -->
+  <!-- SAMPLE VIEWER: open reference clip (Humanola, CC BY 4.0), not POV Labs data -->
   <section class="section" id="sample-data" style="padding-top:0">
     <div class="wrap">
       <div class="viewer">
         <div class="viewer-main">
-          <h2>Sample episode: outdoor weeding</h2>
-          <video data-clip="assets/media/farmland-weeding.clip.js" poster="assets/media/farmland-weeding.jpg" width="1024" height="602" muted loop playsinline aria-label="Clip of outdoor weeding on farmland: left and right head-camera views above the 3D hand pose and the world-frame trajectories"></video>
+          <h2>Sample episode: slicing carrots</h2>
+          <p class="viewer-sub">An open reference clip, shown to illustrate the format we deliver. Not POV Labs data.</p>
+          <div class="clip-stage">
+            <div class="clip-pane clip-video">
+              <video data-clip="assets/media/carrots.mp4" data-clip-data="assets/media/carrots.json" poster="assets/media/carrots.jpg" width="960" height="600" muted loop playsinline preload="none" aria-label="Head-camera clip of a person slicing carrots on a cutting board, with the 21 tracked points of each hand drawn over the hands"></video>
+              <canvas data-clip-skel aria-hidden="true"></canvas>
+              <span class="clip-tag">Head camera · 21 points per hand</span>
+            </div>
+            <div class="clip-pane clip-3d">
+              <canvas data-clip-3d role="img" aria-label="3D view of both hands and their wrist paths. Drag to rotate."></canvas>
+              <span class="clip-tag">3D hands, world frame · drag to rotate</span>
+            </div>
+          </div>
           <div class="tl" data-clip-ui>
             <ul class="tl-legend">
               <li><i class="c-l"></i><b>Left</b><span>left hand moving</span></li>
-              <li><i class="c-r"></i><b>Right</b><span>right hand moving and picking weeds</span></li>
+              <li><i class="c-r"></i><b>Right</b><span>right hand moving</span></li>
             </ul>
-            <div class="tl-bar"><button type="button" data-clip-play>Play</button><span data-clip-time>0:00 / 0:22</span><span class="tl-rates"><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="0.25">0.25×</button></span></div>
+            <div class="tl-bar"><button type="button" data-clip-play>Play</button><span data-clip-time>0:00 / 0:18</span><span class="tl-rates"><button type="button" data-rate="1" class="on">1×</button><button type="button" data-rate="0.5">0.5×</button><button type="button" data-rate="0.25">0.25×</button></span></div>
             <div class="tl-grid">
               <div class="tl-row"><span><i class="c-l"></i>Left</span><div class="tl-track" data-track="left"></div></div>
               <div class="tl-row"><span><i class="c-r"></i>Right</span><div class="tl-track" data-track="right"></div></div>
               <div class="tl-row"><span>Motion</span><div class="tl-track wave" data-track="motion"></div></div>
               <div class="tl-hit" data-clip-seek><div class="tl-head" data-clip-head></div></div>
             </div>
+            <p class="tl-note">Video and hand tracking: <a href="https://huggingface.co/datasets/humanola-inc/egocentric-sample" target="_blank" rel="noopener">Humanola Egocentric Hand-Pose Dataset, Sample Delivery</a> by Humanola Inc., licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Changes: cut to 19 seconds, cropped and re-encoded; the skeletons, 3D view and movement tracks are drawn by POV Labs from Humanola's published keypoints.</p>
           </div>
         </div>
       </div>
