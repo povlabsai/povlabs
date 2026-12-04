@@ -27,5 +27,9 @@ Then open http://localhost:8000/.
 ## Things to know
 
 - Both forms open the visitor's email app with a pre-filled message to hi@pov-labs.com. To post to a form service instead, set `FORM_ENDPOINT` at the top of `assets/js/pov.js`.
-- The page metadata (canonical address, link-preview image) points at https://pov-labs.com/.
+- The page metadata (canonical address, link-preview image) points at https://www.pov-labs.com/.
 - Fonts come from Google Fonts and GSAP from jsDelivr, so the pages need network access to look and move as designed.
+
+## Domain
+
+The `CNAME` file tells GitHub Pages to serve the site at www.pov-labs.com. The DNS records for the domain are set at the registrar, not here.
