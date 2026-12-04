@@ -773,7 +773,7 @@ fieldset.field .seg { clear: both; }
 .viewer-main { padding: clamp(16px, 2.4vw, 32px); min-width: 0; }
 .viewer-main h2 { font-size: clamp(26px, 3vw, 44px); letter-spacing: -0.04em; line-height: 1.02; margin-bottom: 10px; }
 .viewer-sub { color: #5C6066; font-size: 16px; margin-bottom: 20px; }
-.viewer-main video { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 554; background: #171717; }
+.viewer-main video { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 602; background: #171717; }
 /* caption, transport and tracks under the clip */
 .tl { margin-top: 18px; }
 .tl-title { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; }
@@ -825,3 +825,6 @@ fieldset.field .seg { clear: both; }
 .globe-cities button:hover, .globe-cities button.on { color: var(--ink); }
 .globe-cities button.on::after { opacity: 1; }
 @media (max-width: 860px) { .globe-grid { grid-template-columns: 1fr; } }
+
+/* send buttons while a form is on its way */
+.btn[disabled] { opacity: .55; cursor: default; pointer-events: none; }

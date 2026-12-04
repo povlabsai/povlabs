@@ -4,12 +4,13 @@
   'use strict';
 
   /* ---------------- config ----------------
-     Form destination is still an open question in the brief.
-     - Set FORM_ENDPOINT to a URL that accepts a JSON POST (Formspree, a Sheet webhook, a CRM) to use it.
-     - Otherwise the form opens a pre-filled email to CONTACT_EMAIL. */
+     Both forms are sent straight to the team's inbox through FormSubmit (formsubmit.co), a
+     form-to-email service: the address at the end of FORM_ENDPOINT is where submissions land.
+     Clear FORM_ENDPOINT to fall back to opening a pre-filled email to CONTACT_EMAIL instead.
+     CONTACT_EMAIL is the public address shown on the page and in error messages. */
   var CONFIG = {
     CONTACT_EMAIL: 'hi@pov-labs.com',
-    FORM_ENDPOINT: ''
+    FORM_ENDPOINT: 'https://formsubmit.co/ajax/hi@novocollective.org'
   };
 
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -440,6 +441,23 @@
     }, function (d) { return 'Supply with us' + (d.organisation ? ' · ' + d.organisation : ''); });
   }
 
+  /* Post one submission to FORM_ENDPOINT. `fields` is an ordered label -> value map; it becomes the
+     rows of the email. Resolves when the service accepts it, rejects otherwise. */
+  function sendForm(subject, replyTo, fields, button) {
+    var payload = { _subject: subject, _template: 'table', _captcha: 'false' };
+    if (replyTo) payload._replyto = replyTo;
+    Object.keys(fields).forEach(function (k) { payload[k] = fields[k]; });
+    if (button) button.disabled = true;
+    function done() { if (button) button.disabled = false; }
+    return fetch(CONFIG.FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok || String(j.success) === 'false') throw new Error(j.message || r.status);
+        });
+      })
+      .then(function () { done(); }, function (err) { done(); throw err; });
+  }
+
   function mailForm(form, labels, subjectOf) {
     if (!form) return;
     var status = form.querySelector('.form-status');
@@ -450,8 +468,11 @@
       var data = { form: form.id };
       new FormData(form).forEach(function (v, k) { data[k] = String(v).trim(); });
       if (CONFIG.FORM_ENDPOINT) {
-        fetch(CONFIG.FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); show('Received. We will be in touch.'); form.reset(); })
+        var fields = {};
+        Object.keys(labels).forEach(function (k) { fields[labels[k]] = data[k] || '—'; });
+        show('Sending…');
+        sendForm(subjectOf(data), data.email, fields, form.querySelector('[type="submit"]'))
+          .then(function () { show('Sent. We will be in touch.'); form.reset(); })
           .catch(function () { show('That did not send. Email ' + CONFIG.CONTACT_EMAIL + ' instead.'); });
         return;
       }
@@ -624,9 +645,15 @@
       if (!form.reportValidity()) return;
       var d = read();
       if (CONFIG.FORM_ENDPOINT) {
-        d.form = 'build-form';
-        fetch(CONFIG.FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(d) })
-          .then(function (r) { if (!r.ok) throw new Error(r.status); show('Received. We will reply with what can be sourced.'); })
+        var fields = { Company: d.company || '—', Email: d.email || '—' };
+        SCOPE_FIELDS.forEach(function (k) {
+          var v = d[k] || 'To agree';
+          if (k === 'task' && d.detail) v = v + ': ' + d.detail;
+          fields[SCOPE_LABELS[k]] = v;
+        });
+        show('Sending…');
+        sendForm('Pilot scope' + (d.company ? ' · ' + d.company : ''), d.email, fields, document.querySelector('button[form="build-form"]'))
+          .then(function () { show('Sent. We will reply with what can be sourced.'); })
           .catch(function () { show('That did not send. Email ' + CONFIG.CONTACT_EMAIL + ' instead.'); });
         return;
       }
