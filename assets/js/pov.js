@@ -390,6 +390,43 @@
   var RECORD_STAGES = ['Inventory', 'Offer', 'Transfer', 'De-identify', 'License'];
   FIGS.flow = function () { return FIGS.pipeline(false, RECORD_STAGES); };
   FIGS['flow-v'] = function () { return FIGS.pipeline(true, RECORD_STAGES); };
+  // de-identification page: the same drawing again, with its own stage names
+  var DEID_STAGES = ['Scope', 'Install', 'De-identify', 'Check', 'Deliver'];
+  FIGS.deid = function () { return FIGS.pipeline(false, DEID_STAGES); };
+  FIGS['deid-v'] = function () { return FIGS.pipeline(true, DEID_STAGES); };
+  // de-identification page: the memo again, with labelled stand-ins where the records page has blank bars
+  FIGS.memo = function () {
+    var W = 400, H = 250, m = gridLines(W, H, 25), n = 0;
+    function tok(x, y, label) {
+      var w = label.length * 5.4 + 8;
+      n++;
+      m += '<rect class="d-fill-paper" x="' + x + '" y="' + (y - 8) + '" width="' + w + '" height="12" /><rect class="d-fill-ink" x="' + x + '" y="' + (y - 8) + '" width="' + w + '" height="12" />';
+      m += '<text class="t-mono-paper" x="' + (x + 4) + '" y="' + (y + 1) + '">' + label + '</text>';
+      return w;
+    }
+    m += '<rect class="d-fill-paper" x="24" y="20" width="200" height="212" /><rect class="d-ink" x="24" y="20" width="200" height="212" />';
+    m += '<text class="t-mono-ink" x="36" y="40">MEMO · REF</text><line class="d-soft" style="opacity:1" x1="36" y1="50" x2="212" y2="50" />';
+    tok(104, 39, '[ID_1]');
+    [['FROM', 68, ['[PERSON_1]', '[EMAIL_1]']], ['TO', 86, ['[PERSON_2]', '[EMAIL_2]']], ['DEPT', 104, ['[COMPANY_1]']], ['RE', 122, ['[ACCOUNT_1]']]].forEach(function (r) {
+      m += '<text class="t-mono" x="36" y="' + (r[1] + 1) + '">' + r[0] + '</text>';
+      var x = 84;
+      r[2].forEach(function (label) { x += tok(x, r[1], label) + 4; });
+    });
+    [144, 158, 172, 186, 200, 214].forEach(function (y, i) {
+      var w = [170, 150, 176, 120, 164, 90][i];
+      m += '<line class="d-soft" style="opacity:1" x1="36" y1="' + y + '" x2="' + (36 + w) + '" y2="' + y + '" />';
+      if (i === 1) tok(92, y + 2, '[PHONE_1]');
+      if (i === 4) tok(70, y + 2, '[ADDRESS_1]');
+    });
+    ['/archive', '├─ comms/', '│  └─ threads.jsonl', '├─ docs/', '│  └─ sops/', '├─ workflows/', '└─ RECORD.md'].forEach(function (l, i) {
+      m += '<text class="' + (i === 6 ? 't-blue' : 't-mono') + '" x="250" y="' + (40 + i * 18) + '" xml:space="preserve">' + l + '</text>';
+    });
+    m += '<line class="d-blue-dash" x1="224" y1="118" x2="246" y2="118" />';
+    m += '<text class="t-mono" x="250" y="190">consented</text>';
+    m += '<text class="t-mono" x="250" y="206">de-identified</text>';
+    m += '<text class="t-blue" x="250" y="222">replaced ' + n + ' / ' + n + '</text>';
+    return [W, H, m];
+  };
 
   function drawFigures() {
     document.querySelectorAll('[data-fig]').forEach(function (host) {
@@ -439,6 +476,10 @@
     mailForm(document.getElementById('supply-form'), {
       organisation: 'Organisation', role: 'Role', email: 'Email', supply_type: 'What they have', description: 'Description'
     }, function (d) { return 'Supply with us' + (d.organisation ? ' · ' + d.organisation : ''); });
+
+    mailForm(document.getElementById('deid-form'), {
+      organisation: 'Organisation', role: 'Role', email: 'Email', buyer_type: 'They are', location: 'Where the records sit', description: 'Dataset'
+    }, function (d) { return 'De-identification' + (d.organisation ? ' · ' + d.organisation : ''); });
   }
 
   /* Post one submission to FORM_ENDPOINT. `fields` is an ordered label -> value map; it becomes the
@@ -1250,9 +1291,57 @@
     } else fetchClip();
   }
 
+  /* ---------------- de-identification page: the sample record ----------------
+     Each identifier in the thread holds its stand-in as its text and its raw value in data-raw.
+     With the script on, the record arrives raw and is de-identified once as it scrolls into view;
+     after that the two buttons switch it by hand. */
+  function deidSample() {
+    var host = document.querySelector('[data-di-sample]');
+    if (!host) return;
+    var ids = [].slice.call(host.querySelectorAll('.di-id'));
+    var radios = [].slice.call(document.querySelectorAll('input[name="di_view"]'));
+    var GLYPHS = '█▓▒░/_#0123456789ABCDEF';
+    var timers = [];
+    ids.forEach(function (el) { el.dataset.clean = el.textContent; });
+    function stop() {
+      timers.forEach(function (t) { clearTimeout(t); clearInterval(t); });
+      timers = [];
+      ids.forEach(function (el) { el.classList.remove('is-busy'); });
+    }
+    function show(state, animate) {
+      stop();
+      host.dataset.state = state;
+      radios.forEach(function (r) { r.checked = r.value === state; });
+      ids.forEach(function (el, i) {
+        var target = state === 'raw' ? el.dataset.raw : el.dataset.clean;
+        if (!animate || reduced) { el.textContent = target; return; }
+        el.classList.add('is-busy');
+        timers.push(setTimeout(function () {
+          var n = 0;
+          var iv = setInterval(function () {
+            if (++n > 7) { clearInterval(iv); el.textContent = target; el.classList.remove('is-busy'); return; }
+            var s = '';
+            for (var k = 0; k < target.length; k++) s += GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
+            el.textContent = s;
+          }, 45);
+          timers.push(iv);
+        }, i * 35));
+      });
+    }
+    radios.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) show(r.value, true); }); });
+    if (reduced || !('IntersectionObserver' in window)) return;
+    show('raw', false);
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect();
+      timers.push(setTimeout(function () { show('clean', true); }, 900));
+    }, { threshold: 0.5 });
+    io.observe(host);
+  }
+
   function init() {
     header();
-    drawFigures(); wireForms(); fillEmail(); cardGlow(); paintToggle(); pixelFill(); heroPixels(); globe(); clipViewer();
+    drawFigures(); wireForms(); fillEmail(); cardGlow(); paintToggle(); pixelFill(); heroPixels(); globe(); clipViewer(); deidSample();
     var c = document.querySelector('canvas.points');
     if (c) pointCloud(c);
     horizons();
