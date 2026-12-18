@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data catalogue · POV Labs</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#0A0B0D" />
+  <link rel="icon" href="../assets/brand/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../assets/brand/favicon.ico" sizes="any" />
+  <link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+  <script>
+    (function () {
+      var d = document.documentElement, t = null;
+      try { t = localStorage.getItem('pov-theme'); } catch (e) {}
+      d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      d.classList.add('js');
+      try { if (new URLSearchParams(location.search).get('accent') === 'blue') d.setAttribute('data-accent', 'blue'); } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/pov.css" />
+  <link rel="stylesheet" href="catalogue.css" />
+</head>
+<body>
+
+<!-- HEADER: full bar at the top, a centred pill once you scroll -->
+<header class="site-head" data-head>
+  <div class="bar">
+    <a class="logo" href="../" aria-label="POV Labs home"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><mask id="nav-k" maskUnits="userSpaceOnUse" x="2" y="6.2" width="44" height="35.6"><rect x="2" y="6.2" width="44" height="35.6" fill="#fff"/><circle cx="28.2" cy="15.6" r="5" fill="#000"/></mask><path d="M3 7.2h8.4v8.4h-8.4zM19.8 7.2h8.4v8.4h-8.4zM36.6 7.2h8.4v8.4h-8.4zM11.4 15.6h8.4v8.4h-8.4zM28.2 15.6h8.4v8.4h-8.4zM3 24h8.4v8.4h-8.4zM19.8 24h8.4v8.4h-8.4zM36.6 24h8.4v8.4h-8.4zM11.4 32.4h8.4v8.4h-8.4zM28.2 32.4h8.4v8.4h-8.4z" fill="currentColor" mask="url(#nav-k)"/><circle cx="28.2" cy="15.6" r="3.2" fill="var(--brand-blue)"/></svg><span class="brand-word"><svg class="brand-wordmark" viewBox="0 0 184.2 30" aria-hidden="true" focusable="false"><g><path d="M2.4 30V2.4H11.1A6 6 0 0 1 11.1 14.4H2.4" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="miter" stroke-miterlimit="8"/><circle cx="38.3" cy="15" r="13.2" fill="none" stroke="currentColor" stroke-width="4.8"/><path d="M55.9 0L61.1 0L68.4 22.121L75.7 0L80.9 0L71 30L65.8 30Z" fill="currentColor"/><path d="M93.45 0V28.95H108.9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M111.5 30L113.782 30L124.25 2.948L134.718 30L137 30L125.391 0L123.109 0Z" fill="currentColor"/><path d="M116.124 19.95L132.376 19.95L132.376 22.05L116.124 22.05Z" fill="currentColor"/><path d="M142.65 30V0M142.65 1.05H151.825A6.525 6.525 0 0 1 151.825 14.1H142.65M151.825 14.1H152.125A7.425 7.425 0 0 1 152.125 28.95H142.65" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M181.866 4.399A8.45 7.125 0 1 0 174.7 15.3A8.45 6.825 0 1 1 167.534 25.742" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/></g></svg></span></a>
+    <ul class="links"></ul>
+    <div class="nav-actions">
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Switch to light mode"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+      <a class="nav-contact" href="#request">Your request <span class="cat-badge" data-cat-count hidden></span></a>
+    </div>
+  </div>
+</header>
+
+<main class="cat">
+
+  <!-- 1 · INTRO -->
+  <section class="cat-intro">
+    <div class="wrap">
+      <p class="kicker">Data catalogue · shared by invitation</p>
+      <h1 class="cat-title">Our scope, on one page.</h1>
+      <p class="lede">First-person video of real work, from our library or captured to order. Add what fits and send it: we reply by email with availability, samples and a quote.</p>
+      <div class="cat-stats" data-cat-stats></div>
+    </div>
+  </section>
+
+  <!-- 2 · THE MENU -->
+  <section class="section cat-sec" id="menu">
+    <div class="wrap">
+      <div class="menu">
+        <div class="menu-col">
+          <h2 class="menu-h"><span>Settings</span><small>9 groups · 22 industries · 157 tasks</small></h2>
+          <ul class="menu-list" data-cat-settings></ul>
+        </div>
+        <div class="menu-col">
+          <h2 class="menu-h"><span>Capture setups</span><small>hours in the library</small></h2>
+          <ul class="menu-list" data-cat-setups></ul>
+
+          <h2 class="menu-h menu-h-sub"><span>Streams and labels</span></h2>
+          <div class="menu-chips" data-cat-streams></div>
+
+          <h2 class="menu-h menu-h-sub"><span>Formats</span></h2>
+          <div class="menu-chips" data-cat-formats></div>
+
+          <h2 class="menu-h menu-h-sub"><span>Ways to work</span></h2>
+          <ul class="menu-ways" data-cat-ways></ul>
+        </div>
+      </div>
+      <p class="note menu-note">Hours are indicative, totalled across our libraries. Availability, delivery time and samples are confirmed in the quote. Prices are not listed here.</p>
+    </div>
+  </section>
+
+  <!-- 3 · REQUEST -->
+  <section class="section cat-sec" id="request">
+    <div class="wrap">
+      <div class="cat-head">
+        <h2 class="display-s">Send your request</h2>
+        <p class="cat-sub">A work email is required. We reply to it with availability, samples and a quote.</p>
+      </div>
+      <form class="form cat-form" id="cat-form" novalidate>
+        <div class="field field-top"><span>Added from the menu</span><ul class="cat-picked" data-cat-picked></ul></div>
+        <label class="field field-full"><span>What you need</span><textarea id="c-task" name="task" placeholder="Tasks and settings, sensors and labels, formats, anything the menu doesn't cover"></textarea></label>
+        <div class="form-row">
+          <fieldset class="field">
+            <legend>Hours needed</legend>
+            <div class="seg">
+              <label><input type="radio" name="hours" value="Under 100 h" /><span>&lt; 100 h</span></label>
+              <label><input type="radio" name="hours" value="100 to 500 h" /><span>100–500 h</span></label>
+              <label><input type="radio" name="hours" value="500 to 2,000 h" /><span>500–2,000 h</span></label>
+              <label><input type="radio" name="hours" value="2,000 h or more" /><span>2,000 h +</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend>Rights</legend>
+            <div class="seg">
+              <label><input type="radio" name="rights" value="Non-exclusive" /><span>Non-exclusive</span></label>
+              <label><input type="radio" name="rights" value="Exclusive, where possible" /><span>Exclusive</span></label>
+              <label><input type="radio" name="rights" value="Open" checked /><span>Open</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>Timeline</span><input id="c-timeline" name="timeline" placeholder="e.g. pilot this quarter" /></label>
+          <label class="field"><span>Region for capture</span><input id="c-region" name="region" placeholder="Where it should be recorded, if it matters" /></label>
+        </div>
+        <div class="form-row">
+          <fieldset class="field">
+            <legend>Samples</legend>
+            <div class="seg"><label><input type="checkbox" name="samples" value="yes" /><span>Send me the sample pack</span></label></div>
+          </fieldset>
+          <label class="field"><span>Name</span><input id="c-name" name="name" autocomplete="name" /></label>
+        </div>
+        <div class="form-row">
+          <label class="field"><span>Company <i>required</i></span><input id="c-company" name="company" autocomplete="organization" required /></label>
+          <label class="field"><span>Role</span><input id="c-role" name="role" autocomplete="organization-title" /></label>
+        </div>
+        <div class="form-row">
+          <label class="field" style="grid-column:1/-1"><span>Work email <i>required</i></span><input id="c-email" type="email" name="email" autocomplete="email" required /><small class="cat-hint" data-email-hint hidden>A work address helps us reply faster.</small></label>
+        </div>
+        <div class="form-foot">
+          <small>We use this only to reply to your request. Quotes are sent by email.</small>
+          <button class="btn" type="submit">Send request <span class="arr">→</span></button>
+        </div>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <a class="footer-brand" href="../" aria-label="POV Labs home"><svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><mask id="foot-k" maskUnits="userSpaceOnUse" x="2" y="6.2" width="44" height="35.6"><rect x="2" y="6.2" width="44" height="35.6" fill="#fff"/><circle cx="28.2" cy="15.6" r="5" fill="#000"/></mask><path d="M3 7.2h8.4v8.4h-8.4zM19.8 7.2h8.4v8.4h-8.4zM36.6 7.2h8.4v8.4h-8.4zM11.4 15.6h8.4v8.4h-8.4zM28.2 15.6h8.4v8.4h-8.4zM3 24h8.4v8.4h-8.4zM19.8 24h8.4v8.4h-8.4zM36.6 24h8.4v8.4h-8.4zM11.4 32.4h8.4v8.4h-8.4zM28.2 32.4h8.4v8.4h-8.4z" fill="currentColor" mask="url(#foot-k)"/><circle cx="28.2" cy="15.6" r="3.2" fill="var(--brand-blue)"/></svg><svg class="brand-wordmark" viewBox="0 0 184.2 30" aria-hidden="true" focusable="false"><g><path d="M2.4 30V2.4H11.1A6 6 0 0 1 11.1 14.4H2.4" fill="none" stroke="currentColor" stroke-width="4.8" stroke-linejoin="miter" stroke-miterlimit="8"/><circle cx="38.3" cy="15" r="13.2" fill="none" stroke="currentColor" stroke-width="4.8"/><path d="M55.9 0L61.1 0L68.4 22.121L75.7 0L80.9 0L71 30L65.8 30Z" fill="currentColor"/><path d="M93.45 0V28.95H108.9" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M111.5 30L113.782 30L124.25 2.948L134.718 30L137 30L125.391 0L123.109 0Z" fill="currentColor"/><path d="M116.124 19.95L132.376 19.95L132.376 22.05L116.124 22.05Z" fill="currentColor"/><path d="M142.65 30V0M142.65 1.05H151.825A6.525 6.525 0 0 1 151.825 14.1H142.65M151.825 14.1H152.125A7.425 7.425 0 0 1 152.125 28.95H142.65" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/><path d="M181.866 4.399A8.45 7.125 0 1 0 174.7 15.3A8.45 6.825 0 1 1 167.534 25.742" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="miter" stroke-miterlimit="8"/></g></svg></a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="../">Embodied data</a>
+        <a href="../records/">Company records</a>
+        <a data-email href="mailto:hi@pov-labs.com">hi@pov-labs.com</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<script defer src="catalogue.js"></script>
+</body>
+</html>
